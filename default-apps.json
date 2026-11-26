@@ -1,0 +1,122 @@
+﻿[
+  {
+    "source": "winget",
+    "name": "Google Chrome",
+    "id": "Google.Chrome",
+    "enabled": true
+  },
+  {
+    "source": "winget",
+    "name": "7-Zip",
+    "id": "7zip.7zip",
+    "enabled": true
+  },
+  {
+    "source": "winget",
+    "name": "Visual C++ 2015-2022 (x64)",
+    "id": "Microsoft.VCRedist.2015+.x64",
+    "enabled": true
+  },
+  {
+    "source": "winget",
+    "name": "Visual C++ 2015-2022 (x86)",
+    "id": "Microsoft.VCRedist.2015+.x86",
+    "enabled": true
+  },
+  {
+    "source": "winget",
+    "name": "Zalo",
+    "id": "VNGCorp.Zalo",
+    "enabled": true
+  },
+  {
+    "source": "winget",
+    "name": "K-Lite Codec Pack Full",
+    "id": "CodecGuide.K-LiteCodecPack.Full",
+    "enabled": true
+  },
+  {
+    "source": "winget",
+    "name": "UniKey (b\u1ed9 g\u00f5)",
+    "id": "UniKey.UniKey",
+    "enabled": true
+  },
+  {
+    "source": "winget",
+    "name": "UltraViewer",
+    "id": "DucFabulous.UltraViewer",
+    "enabled": true
+  },
+  {
+    "source": "winget",
+    "name": "WPS Office",
+    "id": "Kingsoft.WPSOffice",
+    "enabled": true
+  },
+  {
+    "source": "winget",
+    "name": "PDF-XChange Editor",
+    "id": "TrackerSoftware.PDF-XChangeEditor",
+    "enabled": true
+  },
+  {
+    "source": "winget",
+    "name": "Foxit PDF Reader",
+    "id": "Foxit.FoxitReader",
+    "enabled": false
+  },
+  {
+    "source": "auto",
+    "name": "VLC Media Player",
+    "id": "VideoLAN.VLC",
+    "enabled": false
+  },
+  {
+    "source": "auto",
+    "name": "Mozilla Firefox",
+    "id": "Mozilla.Firefox",
+    "enabled": false
+  },
+  {
+    "source": "auto",
+    "name": "Notepad++",
+    "id": "Notepad++.Notepad++",
+    "enabled": false
+  },
+  {
+    "source": "auto",
+    "name": "WinRAR",
+    "id": "RARLab.WinRAR",
+    "enabled": false
+  },
+  {
+    "source": "auto",
+    "name": "Microsoft PowerToys",
+    "id": "Microsoft.PowerToys",
+    "enabled": false
+  },
+  {
+    "source": "auto",
+    "name": "Adobe Acrobat Reader",
+    "id": "Adobe.Acrobat.Reader.64-bit",
+    "enabled": false
+  },
+  {
+    "source": "auto",
+    "name": "Telegram Desktop",
+    "id": "Telegram.TelegramDesktop",
+    "enabled": false
+  },
+  {
+    "source": "auto",
+    "name": ".NET Desktop Runtime 8",
+    "id": "Microsoft.DotNet.DesktopRuntime.8",
+    "enabled": false
+  },
+  {
+    "source": "auto",
+    "name": "EVKey (b\u1ed9 g\u00f5)",
+    "id": "lamquangminh.EVKey",
+    "enabled": false
+  }
+]

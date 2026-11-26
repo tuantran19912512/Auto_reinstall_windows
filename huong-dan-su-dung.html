@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>WinAuto — Hướng dẫn sử dụng (v1.0.18)</title>
+<style>
+  :root{ --ink:#16202C; --sub:#6B7C8D; --line:#D8E0EA; --blue:#2563EB; --blue2:#1D4ED8; --green:#15803D; --amber:#B45309; --red:#B91C1C; --bg:#F5F8FC; --card:#FFFFFF; }
+  *{ box-sizing:border-box }
+  body{ margin:0; background:var(--bg); color:var(--ink); font:14px/1.55 "Segoe UI",system-ui,sans-serif }
+  a{ color:var(--blue); text-decoration:none } a:hover{ text-decoration:underline }
+  .layout{ display:grid; grid-template-columns:238px 1fr; max-width:1440px; margin:0 auto }
+  aside{ border-right:1px solid var(--line); padding:18px 14px; position:sticky; top:0; align-self:start; height:100vh; overflow:auto }
+  aside h1{ font-size:17px; margin:0 0 2px } aside h1 b{ color:var(--blue) }
+  aside .ver{ color:var(--sub); font-size:11px; margin-bottom:14px }
+  aside ol{ padding-left:18px; margin:0 } aside li{ margin:2px 0; font-size:12.5px }
+  aside li a{ color:var(--ink) } aside li a:hover{ color:var(--blue) }
+  main{ padding:26px 34px 70px; max-width:1080px }
+  h1.page{ font-size:30px; margin:0 0 2px } h1.page b{ color:var(--blue) }
+  .lead{ color:var(--sub); font-size:14px; margin-bottom:18px; max-width:70ch }
+  h2{ font-size:21px; margin:28px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--line) }
+  h3{ font-size:16px; margin:18px 0 8px; color:#23303E }
+  p{ margin:8px 0; max-width:78ch }
+  ul{ margin:6px 0; padding-left:22px; max-width:78ch } li{ margin:3px 0 }
+  code{ background:#EDF1F7; border:1px solid var(--line); border-radius:4px; padding:0 5px; font:12.5px Consolas,monospace; color:#0F2A4A }
+  pre{ background:#0F172A; color:#DDE8F7; border-radius:10px; padding:12px 14px; overflow:auto; font:12px/1.5 Consolas,monospace }
+  table{ border-collapse:collapse; width:100%; max-width:860px; margin:10px 0; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden }
+  th,td{ padding:8px 12px; border-bottom:1px solid var(--line); text-align:left; font-size:13px }
+  th{ background:#EDF3FB; color:#0F2A4A; text-transform:none }
+  tr:last-child td{ border-bottom:none } tr:nth-child(even) td{ background:#FBFDFF }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:10px 0; box-shadow:0 1px 4px rgba(20,40,70,.05) }
+  .callout{ border-left:4px solid var(--blue); background:#EFF4FF; padding:10px 12px; border-radius:8px; margin:12px 0; font-size:13px }
+  .warn{ border-left:4px solid var(--amber); background:#FFFBEB }
+  .bad{ border-left:4px solid var(--red); background:#FEF2F2 }
+  .ok{ border-left:4px solid var(--green); background:#ECFDF3 }
+  figure{ margin:16px auto; text-align:center }
+  figcaption{ color:var(--sub); font-size:12px; margin-top:8px }
+  .kpi{ display:flex; gap:10px; flex-wrap:wrap; margin:8px 0 }
+  .kpi div{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:12px }
+  .kpi b{ color:var(--blue); display:block; font-size:15px }
+  .toc-here{ color:var(--blue); font-weight:700 }
+  button.fakelink{ all:unset; cursor:default }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside>
+  <h1>Win<b>Auto</b></h1>
+  <div class="ver">v1.0.18 · Hướng dẫn sử dụng · dành cho kỹ thuật viên</div>
+  <ol>
+    <li><a href="#intro">1. Giới thiệu</a></li>
+    <li><a href="#requirements">2. Yêu cầu</a></li>
+    <li><a href="#prepare">3. Chuẩn bị trước khi cài</a></li>
+    <li><a href="#overview">4. Giao diện chính (6 tab)</a></li>
+    <li><a href="#tab1">5. Tab 1 — Nguồn cài đặt</a></li>
+    <li><a href="#tab2">6. Tab 2 — Cấu hình</a></li>
+    <li><a href="#tab3">7. Tab 3 — Phần mềm</a></li>
+    <li><a href="#tab4">8. Tab 4 — Bloatware</a></li>
+    <li><a href="#tab5">9. Tab 5 — WinRE</a></li>
+    <li><a href="#tab6">10. Tab 6 — Nhật ký</a></li>
+    <li><a href="#flow">11. Chạy cài đặt (WinPE)</a></li>
+    <li><a href="#after">12. Sau khi cài — bàn giao</a></li>
+    <li><a href="#review">13. Nhật ký cài đặt</a></li>
+    <li><a href="#onlyprepare">14. Nút "Chỉ tạo bộ cài"</a></li>
+    <li><a href="#apps">15. Quản lý danh sách app</a></li>
+    <li><a href="#remote">16. Cài từ xa (online)</a></li>
+    <li><a href="#troubleshoot">17. Xử lý sự cố</a></li>
+    <li><a href="#faq">18. FAQ</a></li>
+    <li><a href="#appendix">19. Phụ lục — log &amp; checklist</a></li>
+  </ol>
+</aside>
+
+<main>
+
+<!-- ================= 1 ================= -->
+<h1 class="page" id="intro">Win<b>Auto</b> — Hướng dẫn sử dụng</h1>
+<p class="lead">Công cụ cài lại <b>Windows 10 / 11 ngay trên máy đang chạy</b>: chọn nguồn ISO/WIM/ESD (không cần mount) → tự tạo WinPE → tự format → áp dụng image → tự khôi phục driver / Wi-Fi / phần mềm → tự bật lại máy. Không cần USB, không cần vào BIOS, không cần format tay.</p>
+
+<div class="kpi">
+  <div><b>1 file</b><code>WinAuto.ps1</code> (+ launcher <code>.cmd</code>)</div>
+  <div><b>~5 MB</b> tự chứa toàn bộ</div>
+  <div><b>Tiếng Việt</b> có dấu · giao diện WPF sáng</div>
+  <div><b>Offline</b> sau khi chuẩn bị staging</div>
+</div>
+
+<div class="callout"><b>Cách đọc hướng dẫn:</b> các hình trong này là <b>mô phỏng minh hoạ</b> (vẽ lại theo giao diện thật) để bạn biết bấm gì ở đâu — bố cục và chữ khớp 1:1 với bản v1.0.18.</div>
+
+<!-- ================= 2 ================= -->
+<h2 id="requirements">2. Yêu cầu hệ thống</h2>
+<table>
+  <tr><th>Thành phần</th><th>Yêu cầu</th></tr>
+  <tr><td>Hệ điều hành</td><td>Windows 10 / 11 (64-bit), còn boot được, quyền Administrator</td></tr>
+  <tr><td>Firmware</td><td>UEFI (khuyến nghị) hoặc BIOS/Legacy — tool tự nhận diện</td></tr>
+  <tr><td>Ổ đĩa</td><td>Tối thiểu 6–7 GB trống (staging đặt trên ổ đích hoặc ổ phụ NTFS)</td></tr>
+  <tr><td>Nguồn cài</td><td>File <code>.iso</code> / <code>install.wim</code> / <code>install.esd</code> chính hãng (bản mod cũng chạy được)</td></tr>
+  <tr><td>Mạng</td><td>Khuyến nghị có Internet (driver/winget/CTT). Không có mạng vẫn cài được — phần mềm/CTT sẽ bỏ qua</td></tr>
+  <tr><td>Máy Intel đời 10+</td><td>Nếu bật VMD — tool tự nạp driver IRST, không cần đĩa driver riêng</td></tr>
+</table>
+
+<!-- ================= 3 ================= -->
+<h2 id="prepare">3. Chuẩn bị trước khi cài</h2>
+<div class="callout warn"><b>QUAN TRỌNG — MẤT DỮ LIỆU:</b> ổ đích sẽ bị <b>format hoàn toàn</b>. Backup trước mọi dữ liệu: Documents, Desktop, Downloads, ảnh, trình duyệt, key phần mềm…</div>
+<ul>
+  <li><b>Nguồn cài</b>: tải ISO chính hãng từ Microsoft (Windows 10/11) — bản mod cũng được (WinRE có thể thiếu, nhưng tool tự dựng WinPE từ <code>winre.wim</code> hoặc trích từ install image).</li>
+  <li><b>Driver</b>: tool tự sao lưu driver hiện tại + Wi-Fi → tự cài lại sau khi cài. Không cần tải driver tay.</li>
+  <li><b>Máy tính khách</b>: nếu cài từ xa — kiểm tra trước máy có boot được, ổ C: còn chỗ, và backup.</li>
+  <li><b>App cần thiết cho khách</b>: chuẩn bị sẵn danh sách (tool cài qua winget trong lần đầu vào Windows).</li>
+</ul>
+
+<h3>3.1 Kiểm tra nhanh máy trước khi bắt đầu (khuyến nghị)</h3>
+<ol>
+  <li>Mở tool → sang <b>Tab 6 (Nhật ký)</b> để xem trạng thái hiện tại.</li>
+  <li>Bấm <b>"Kiểm tra hệ thống"</b> (nút dưới) để nhận báo cáo <code>[ĐẠT] / [CHÚ Ý] / [LỖI]</code>.</li>
+  <li>Máy cần: UEFI · Admin · ổ đích NTFS · WinRE OK (tự sửa được) · Internet.</li>
+</ol>
+
+<!-- ================= 4 ================= -->
+<h2 id="overview">4. Giao diện chính — 6 tab</h2>
+<p>Sau khi double-click <code>WinAuto.cmd</code> (tự xin quyền Admin, mở màn sáng, tiếng Việt có dấu):</p>
+
+<figure>
+<svg width="680" height="400" viewBox="0 0 680 400" role="img" aria-label="WinAuto - 6 tabs">
+  <rect x="2" y="2" width="676" height="396" rx="12" fill="#F5F8FC" stroke="#C9D5E5" stroke-width="2"/>
+  <rect x="2" y="2" width="676" height="34" rx="12" fill="#EDF3FB" stroke="#C9D5E5" stroke-width="2"/>
+  <circle cx="22" cy="19" r="5" fill="#FF5F57"/><circle cx="40" cy="19" r="5" fill="#FEBC2E"/><circle cx="58" cy="19" r="5" fill="#28C840"/>
+  <text x="340" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#16202C">WinAuto v1.0.18 — Cài Windows</text>
+
+  <rect x="18" y="46" width="130" height="26" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="83" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">1. Nguồn cài đặt</text>
+  <rect x="158" y="46" width="110" height="26" rx="6" fill="#E3ECFA"/><text x="213" y="63" text-anchor="middle" font-size="12" fill="#3F5573">2. Cấu hình</text>
+  <rect x="278" y="46" width="110" height="26" rx="6" fill="#E3ECFA"/><text x="333" y="63" text-anchor="middle" font-size="12" fill="#3F5573">3. Phần mềm</text>
+  <rect x="398" y="46" width="108" height="26" rx="6" fill="#E3ECFA"/><text x="452" y="63" text-anchor="middle" font-size="12" fill="#3F5573">4. Bloatware</text>
+  <rect x="516" y="46" width="72" height="26" rx="6" fill="#E3ECFA"/><text x="552" y="63" text-anchor="middle" font-size="12" fill="#3F5573">5. WinRE</text>
+  <rect x="598" y="46" width="64" height="26" rx="6" fill="#E3ECFA"/><text x="630" y="63" text-anchor="middle" font-size="12" fill="#3F5573">6. Nhật ký</text>
+
+  <rect x="18" y="86" width="644" height="150" rx="10" fill="#FFFFFF" stroke="#E1E8F0"/>
+  <text x="34" y="112" font-size="12.5" fill="#16202C" font-weight="700">Chọn file ISO / WIM / ESD của Windows</text>
+  <rect x="34" y="124" width="500" height="30" rx="6" fill="#F4F8FE" stroke="#C9D5E5"/><text x="44" y="144" font-size="12" fill="#23303E">D:\Images\Windows_10_Pro_22H2.iso</text>
+  <rect x="544" y="124" width="84" height="30" rx="6" fill="#2563EB" stroke="none"/><text x="586" y="144" text-anchor="middle" font-size="12" fill="#FFFFFF" font-weight="700">Đọc phiên bản</text>
+  <text x="34" y="180" font-size="11" fill="#6B7C8D">Nguồn đọc không mount — quét trực tiếp từ file</text>
+
+  <rect x="18" y="248" width="644" height="42" rx="10" fill="#FFFFFF" stroke="#E1E8F0"/>
+  <text x="34" y="274" font-size="11.5" fill="#3F5573">Quản trị: OK · UEFI · WinRE: đã bật · IRST: cần (VMD) · Internet: OK · winget: có</text>
+
+  <rect x="18" y="302" width="644" height="66" rx="10" fill="#FFFFFF" stroke="#E1E8F0"/>
+  <rect x="34" y="322" width="150" height="28" rx="6" fill="#FFFFFF" stroke="#C9D5E5"/><text x="109" y="341" text-anchor="middle" font-size="11.5" fill="#23303E">Chỉ tạo bộ cài</text>
+  <rect x="196" y="322" width="180" height="28" rx="6" fill="#2563EB"/><text x="286" y="341" text-anchor="middle" font-size="11.5" fill="#FFFFFF" font-weight="700">BẮT ĐẦU CÀI ĐẶT</text>
+  <rect x="388" y="322" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#C9D5E5"/><text x="448" y="341" text-anchor="middle" font-size="11.5" fill="#23303E">Kiểm tra hệ thống</text>
+  <rect x="520" y="322" width="126" height="28" rx="6" fill="#FFFFFF" stroke="#C9D5E5"/><text x="583" y="341" text-anchor="middle" font-size="11.5" fill="#23303E">Xem trước WinPE</text>
+</svg>
+<figcaption>Hình 4.1 — Giao diện chính, 6 tab. Footer có: Chỉ tạo bộ cài · BẮT ĐẦU CÀI ĐẶT · Kiểm tra hệ thống · Xem trước WinPE</figcaption>
+</figure>
+
+<!-- ================= 5 ================= -->
+<h2 id="tab1">5. Tab 1 — Nguồn cài đặt</h2>
+<p>Chọn file ảnh cài Windows. Tool <b>không mount</b> image — đọc trực tiếp édition từ file.</p>
+
+<figure>
+<svg width="680" height="300" viewBox="0 0 680 300" role="img" aria-label="Tab 1">
+  <rect x="2" y="2" width="676" height="296" rx="12" fill="#F5F8FC" stroke="#C9D5E5" stroke-width="2"/>
+  <rect x="2" y="2" width="676" height="26" rx="12" fill="#EDF3FB" stroke="#C9D5E5" stroke-width="2"/><text x="22" y="20" font-size="12" font-weight="700" fill="#16202C">WinAuto — Cài Windows</text>
+  <rect x="18" y="40" width="130" height="24" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><text x="83" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563EB">1. Nguồn</text>
+  <rect x="156" y="40" width="100" height="24" rx="6" fill="#E3ECFA"/><text x="206" y="56" text-anchor="middle" font-size="11.5" fill="#3F5573">2. Cấu hình</text>
+  <rect x="264" y="40" width="100" height="24" rx="6" fill="#E3ECFA"/><text x="314" y="56" text-anchor="middle" font-size="11.5" fill="#3F5573">3. Phần mềm</text>
+  <rect x="372" y="40" width="96" height="24" rx="6" fill="#E3ECFA"/><text x="420" y="56" text-anchor="middle" font-size="11.5" fill="#3F5573">4. Bloatware</text>
+  <rect x="476" y="40" width="64" height="24" rx="6" fill="#E3ECFA"/><text x="508" y="56" text-anchor="middle" font-size="11.5" fill="#3F5573">5. WinRE</text>
+  <rect x="548" y="40" width="56" height="24" rx="6" fill="#E3ECFA"/><text x="576" y="56" text-anchor="middle" font-size="11.5" fill="#3F5573">6. Log</text>
+
+  <text x="18" y="88" font-size="12.5" font-weight="700" fill="#16202C">File ảnh cài (ISO / WIM / ESD):</text>
+  <rect x="18" y="98" width="520" height="30" rx="6" fill="#FFFFFF" stroke="#C9D5E5"/><text x="28" y="118" font-size="12" fill="#23303E">D:\Images\Windows_11_23H2.iso</text>
+  <rect x="546" y="98" width="116" height="30" rx="6" fill="#FFFFFF" stroke="#C9D5E5"/><text x="604" y="118" text-anchor="middle" font-size="12" fill="#23303E">Browse…</text>
+
+  <text x="18" y="146" font-size="12.5" font-weight="700" fill="#16202C">Phiên bản trong ảnh:</text>
+  <rect x="18" y="156" width="644" height="88" rx="8" fill="#FFFFFF" stroke="#E1E8F0"/>
+  <circle cx="40" cy="182" r="6" fill="#2563EB"/><text x="56" y="187" font-size="12" font-weight="700" fill="#16202C">Windows 11 Pro · Build 22631.4167 · index 4</text>
+  <circle cx="40" cy="206" r="6" fill="#FFFFFF" stroke="#C9D5E5"/><text x="56" y="211" font-size="12" fill="#6B7C8D">Windows 11 Home · Build 22631.4167 · index 1</text>
+  <circle cx="40" cy="230" r="6" fill="#FFFFFF" stroke="#C9D5E5"/><text x="56" y="235" font-size="12" fill="#6B7C8D">Windows 11 Education · Build 22631.4167 · index 7</text>
+</svg>
+<figcaption>Hình 5.1 — Tab 1. Chọn file → bấm "Đọc phiên bản" → chọn edition từ danh sách.</figcaption>
+</figure>
+
+<ul>
+  <li>Bấm <b>Chọn file…</b> → chọn <code>.iso</code>, <code>install.wim</code> hoặc <code>install.esd</code>.</li>
+  <li>Bấm <b>Đọc phiên bản</b> — tool quét trực tiếp từ file, <b>không mount ổ đĩa</b>, hiển thị toàn bộ edition (Pro / Home / Education / LTSC…).</li>
+  <li>Chọn edition bằng radio. Edition đầu tiên (Pro) được chọn sẵn theo mặc định.</li>
+  <li>Nếu file bị lỗi hoặc không đọc được → tool báo lỗi đỏ và dừng (không format gì).</li>
+</ul>
+
+<!-- ================= 6 ================= -->
+<h2 id="tab2">6. Tab 2 — Cấu hình</h2>
+<p>Chọn ổ đích, tên máy, tài khoản và các tùy chọn cài:</p>
+
+<figure>
+<svg width="680" height="360" viewBox="0 0 680 360" role="img" aria-label="Tab 2">
+  <rect x="2" y="2" width="676" height="356" rx="12" fill="#F5F8FC" stroke="#C9D5E5" stroke-width="2"/>
+  <rect x="2" y="2" width="676" height="26" rx="12" fill="#EDF3FB" stroke="#C9D5E5" stroke-width="2"/><text x="22" y="20" font-size="12" font-weight="700" fill="#16202C">WinAuto — Cài Windows · Tab 2</text>
+
+  <text x="18" y="52" font-size="12.5" font-weight="700" fill="#16202C">Ổ đĩa cài Windows (sẽ FORMAT):</text>
+  <rect x="18" y="60" width="644" height="28" rx="6" fill="#FFFFFF" stroke="#C9D5E5"/><text x="28" y="79" font-size="12" fill="#23303E">Disk 0 · Partition 3 · [C:] · 118 GB (trống 42,1 GB) ← đang chạy (CẢNH BÁO)</text>
+  <rect x="18" y="94" width="644" height="28" rx="6" fill="#FFFFFF" stroke="#C9D5E5"/><text x="28" y="113" font-size="12" fill="#6B7C8D">Disk 1 · Partition 1 · [E:] · 465 GB (trống 460,2 GB)</text>
+
+  <text x="18" y="144" font-size="12.5" font-weight="700" fill="#16202C">Tên máy:</text><rect x="18" y="152" width="180" height="26" rx="6" fill="#FFFFFF" stroke="#C9D5E5"/><text x="28" y="170" font-size="12" fill="#23303E">PC-OFFICE</text>
+  <text x="230" y="170" font-size="11" fill="#6B7C8D">1–15 ký tự, không dấu</text>
+
+  <text x="18" y="196" font-size="12.5" font-weight="700" fill="#16202C">User:</text><rect x="18" y="204" width="180" height="26" rx="6" fill="#FFFFFF" stroke="#C9D5E5"/><text x="28" y="222" font-size="12" fill="#23303E">Admin</text>
+  <text x="18" y="248" font-size="12.5" font-weight="700" fill="#16202C">Mật khẩu (để trống = không đặt):</text><rect x="18" y="256" width="180" height="26" rx="6" fill="#FFFFFF" stroke="#C9D5E5"/><text x="28" y="274" font-size="12" fill="#23303E">••••••••</text>
+  <text x="230" y="274" font-size="11" fill="#6B7C8D">Để trống = không mật khẩu · auto-logon bật</text>
+
+  <rect x="18" y="296" width="644" height="40" rx="8" fill="#EFF4FF" stroke="#C9D5E5"/>
+  <text x="28" y="313" font-size="11.5" fill="#23303E">☑ Tắt BitLocker · ☑ Sao lưu driver · ☑ Lưu Wi-Fi · ☑ Giữ staging</text>
+  <text x="28" y="329" font-size="11.5" fill="#23303E">☑ Auto-logon · ☑ Cài phần mềm theo danh sách · ☑ Christitus Toolbox</text>
+</svg>
+<figcaption>Hình 6.1 — Tab 2. Cần chọn đúng ổ đích (sẽ format), đặt tên máy/user, tick tùy chọn.</figcaption>
+</figure>
+
+<div class="callout bad"><b>CHÚ Ý:</b> Ổ đang chạy Windows hiện tại sẽ được chọn mặc định và có dòng cảnh báo đỏ. Chọn sai = mất Windows đang dùng. Luôn kiểm tra tên ổ và dung lượng trước khi bấm tiếp.</div>
+
+<ul>
+  <li><b>Ổ đích</b>: chọn phân vùng NTFS. Nếu chọn ổ hệ thống, tool hiện cảnh báo đỏ — vẫn cài được nhưng mất trắng Windows cũ.</li>
+  <li><b>Chế độ</b>: UEFI (mặc định, khuyên dùng) — tool tự nhận diện.</li>
+  <li><b>Tên máy / User</b>: 1–15 ký tự, không dấu. Mặc định = giữ nguyên máy hiện tại.</li>
+  <li><b>Mật khẩu</b>: để trống = không đặt + auto-logon bật; đặt mật khẩu = vẫn auto-logon với mật khẩu đó.</li>
+  <li><b>IRST/VMD</b>: Intel đời 10+ → tool tự nạp driver khi cài, không cần làm gì thêm.</li>
+  <li><b>Ngôn ngữ / Múi giờ / Bộ gõ / Ngày giờ</b>: độc lập — múi giờ ghi thẳng vào unattend.xml. <b>Mặc định: Mỹ · giờ Việt Nam (UTC+7) · bàn phím US · dd/MM/yyyy · 12 giờ AM/PM</b>.</li>
+  <li><b>Bộ gõ</b>: dropdown riêng — <b>English (US)</b> (mặc định, bàn phím US), <b>Tiếng Việt Telex</b>, <b>Tiếng Việt VNI</b>, hoặc <i>Tự động theo ngôn ngữ</i>. Áp cả trong OOBE lẫn sau khi cài; nếu ảnh Win thiếu gói vi → tool tự lui về bàn phím US.</li>
+  <li><b>Ngày giờ</b>: dropdown — <b>dd/MM/yyyy · 12 giờ (AM/PM)</b> (mặc định) / dd/MM/yyyy · 24 giờ / M/d/yyyy · 12 giờ (US) / Tự động theo ngôn ngữ.</li>
+  <li><b>Giữ staging</b>: tick để lần cài sau bỏ qua bước copy install.wim (~6 GB).</li>
+  <li><b>Desktop icon settings</b>: This PC · Control Panel · Network · Recycle Bin = bật (native icon, đúng registry của Windows); User's Files = tắt — đúng như hình Desktop Icon Settings.</li>
+  <li><b>Chặn WPS Office ra mạng</b> (mặc định tick): nếu cài WPS Office, mọi exe WPS đều bị chặn outbound qua Windows Firewall — WPS không tự update / không gọi về mạng (vẫn soạn thảo bình thường). Không cài WPS thì bước này tự bỏ qua.</li>
+  <li><b>Tối ưu RAM</b>: dropdown — <code>Không tối ưu</code> (mặc định) / <code>Máy 4 GB — tối ưu nặng</code> (Visual effects best performance + tắt SysMain + <b>Windows Search Delayed Start</b> (vẫn bật, Outlook tự kích hoạt khi cần) + tắt scheduled tasks telemetry) / <code>Máy 8 GB — tối ưu nhẹ</code> (Visual effects + scheduled tasks telemetry). Áp tự động sau khi cài Chrome xong.</li>
+</ul>
+
+<!-- ================= 7 ================= -->
+<h2 id="tab3">7. Tab 3 — Phần mềm (winget/msstore)</h2>
+<p>Danh sách phần mềm sẽ cài tự động sau khi vào Windows mới. Mỗi dòng có: checkbox · tên hiển thị · mã winget · <b>nguồn</b> (Tự động / winget / Store) · nút <b>Sửa</b> · nút Xoá. Dưới cùng có nút <b>Khôi phục mặc định</b>, <b>Lưu danh sách</b>, <b>Kiểm tra id</b> và <b>Đặt làm mặc định</b>.</p>
+
+<figure>
+<svg width="680" height="400" viewBox="0 0 680 400" role="img" aria-label="Tab 3">
+  <rect x="2" y="2" width="676" height="396" rx="12" fill="#F5F8FC" stroke="#C9D5E5" stroke-width="2"/>
+  <rect x="2" y="2" width="676" height="26" rx="12" fill="#EDF3FB" stroke="#C9D5E5" stroke-width="2"/><text x="22" y="20" font-size="12" font-weight="700" fill="#16202C">WinAuto — Tab 3: Phần mềm</text>
+
+  <text x="18" y="46" font-size="12" font-weight="700" fill="#23303E">Thêm phần mềm:</text>
+  <rect x="130" y="36" width="300" height="22" rx="5" fill="#FFFFFF" stroke="#C9D5E5"/><text x="140" y="51" font-size="11" fill="#6B7C8D">chrome, 7-zip, vlc…</text>
+  <rect x="440" y="36" width="150" height="22" rx="5" fill="#2563EB"/><text x="515" y="51" text-anchor="middle" font-size="11" fill="#FFFFFF" font-weight="700">Tìm trên winget + Store</text>
+
+  <rect x="18" y="66" width="644" height="22" rx="6" fill="#FFFFFF" stroke="#E1E8F0"/><text x="28" y="81" font-size="10.5" fill="#6B7C8D">Tìm thấy 12 kết quả — bấm vào từng dòng để thêm</text>
+
+  <text x="28" y="112" font-size="11" font-weight="700" fill="#3F5573">Phần mềm     ·     Mã winget                     ·  Nguồn · Sửa · Xoá</text>
+  <rect x="18" y="118" width="644" height="24" rx="5" fill="#FFFFFF" stroke="#E1E8F0"/><text x="30" y="134" font-size="11" fill="#23303E">☑ Google Chrome   · Google.Chrome         · Tự động · Sửa · Xoá</text>
+  <rect x="18" y="146" width="644" height="24" rx="5" fill="#FFFFFF" stroke="#E1E8F0"/><text x="30" y="162" font-size="11" fill="#23303E">☑ 7-Zip           · 7zip.7zip             · Tự động · Sửa · Xoá</text>
+  <rect x="18" y="174" width="644" height="24" rx="5" fill="#FFFFFF" stroke="#E1E8F0"/><text x="30" y="190" font-size="11" fill="#23303E">☑ VLC Media       · VideoLAN.VLC          · Tự động · Sửa · Xoá</text>
+  <rect x="18" y="202" width="644" height="24" rx="5" fill="#FFFFFF" stroke="#E1E8F0"/><text x="30" y="218" font-size="11" fill="#23303E">☐ Notepad++       · Notepad++.Notepad++   · Tự động · Sửa · Xoá</text>
+  <rect x="18" y="230" width="644" height="24" rx="5" fill="#FFFFFF" stroke="#E1E8F0"/><text x="30" y="246" font-size="11" fill="#23303E">☐ UniKey (bộ gõ)  · UniKey.UniKey         · Tự động · Sửa · Xoá</text>
+  <rect x="18" y="258" width="644" height="24" rx="5" fill="#FFFFFF" stroke="#E1E8F0"/><text x="30" y="274" font-size="11" fill="#23303E">☐ WPS Office      · Kingsoft.WPSOffice    · Tự động · Sửa · Xoá</text>
+  <rect x="18" y="290" width="644" height="52" rx="6" fill="#EFF4FF" stroke="#C9D5E5"/><text x="28" y="308" font-size="10.5" fill="#23303E">Cột Nguồn: Tự động = thử winget rồi msstore · winget = kho cộng đồng · Store = Microsoft Store.</text>
+  <text x="28" y="324" font-size="10.5" fill="#23303E">Dưới cùng: Khôi phục mặc định · Lưu danh sách · Kiểm tra id · Đặt làm mặc định</text>
+</svg>
+<figcaption>Hình 7.1 — Tab 3. Thêm app bằng ô tìm + bấm dòng kết quả. Mỗi dòng: tick · chọn nguồn · Sửa id · xoá.</figcaption>
+</figure>
+
+<ul>
+  <li><b>Tìm &amp; thêm trực tiếp</b>: nhập từ khóa vào ô tìm (Chrome, 7z, VLC…) → kết quả hiện ngay → bấm dòng cần cài → app được thêm vào danh sách với nguồn tự động chọn đúng; ô tìm được xóa sạch và <b>bảng kết quả tự thu gọn</b> sau khi thêm xong.</li>
+  <li><b>Sửa id ngay trong tool</b> (nút <b>Sửa</b> mỗi dòng): đổi mã winget/Store, tên hiển thị, nguồn — không cần sửa file JSON bằng tay.</li>
+  <li><b>Kiểm tra id (winget/Store)</b> (nút dưới cùng): quét toàn bộ danh sách, báo từng app <code>[OK]</code> / <code>[KHÔNG TÌM THẤY]</code> ở cả 2 nguồn. Có id lỗi thì bấm <b>Sửa</b> để đổi id (ví dụ catalog đổi tên publisher). Chi tiết ghi vào tab 6. Nhật ký.</li>
+  <li><b>Đặt làm mặc định</b> (nút dưới cùng): lưu danh sách đang tick thành mặc định cho các lần cài sau — ghi vào <code>%APPDATA%</code> và <code>default-apps.json</code> trong thư mục tool (copy tool sang máy khác vẫn giữ nguyên mặc định).</li>
+  <li><b>Lưu danh sách</b> (nút dưới cùng): lưu thủ công ngay (thay vì chờ auto-save), xác nhận số app đã lưu.</li>
+  <li><b>Cột Nguồn</b> mỗi dòng: <code>Tự động</code> (thử winget rồi Store), <code>winget</code>, <code>Store</code>.</li>
+  <li><b>Mặc định</b>: bộ cài có sẵn list mặc định (Chrome, 7-Zip, VCRedist ×2, Zalo, Foxit Reader, K-Lite Codec Full, UniKey, UltraViewer, WPS Office). Tick/bỏ tick bất kỳ lúc nào; bấm <b>Đặt làm mặc định</b> để danh sách hiện tại trở thành mặc định cho các lần sau.</li>
+  <li>Danh sách lưu tại <code>%APPDATA%\WinAuto\apps.json</code> — đóng/mở giữ nguyên. Nút <b>Khôi phục mặc định</b> xóa bản lưu.</li>
+</ul>
+
+<div class="callout"><b>winget trên Windows mới</b>: Win 10 mới không có winget → tool tự tải App Installer + lo trọn dependency <code>VCLibs 14.0.33519</code> và <code>WindowsAppRuntime 1.8</code> (NuGet/GitHub/aka.ms) rồi mới cài app. Không có mạng → bước này bỏ qua sạch, phần mềm ghi log và không gây lỗi.</div>
+
+<!-- ================= 8 ================= -->
+<h2 id="tab4">8. Tab 4 — Bloatware</h2>
+<p>Danh sách app Windows không cần thiết — tool gỡ cả bản provisioned (đã cài sẵn) lẫn bản đã cài.</p>
+<ul>
+  <li><b>Chọn tất cả</b> / <b>Bỏ chọn tất cả</b> bằng 2 nút phía trên.</li>
+  <li>Mặc định tick các app thường thấy: Cortana, News, Maps, Xbox, Teams, OneDrive… và <b>Widgets (Win11 — WebExperiences)</b>.</li>
+  <li><b>Widgets</b>: tool vừa ẩn nút Widgets trên taskbar + policy tắt News and Interests/Widgets <i>và</i> gỡ package <code>MicrosoftWindows.Client.WebExperiences</code> (an toàn trên Win10 — không có package này nên tự bỏ qua).</li>
+  <li>Edge, Store KHÔNG bị gỡ trừ khi bạn tự tick (tool không tự xóa).</li>
+  <li>Lưu tự động vào <code>%APPDATA%\WinAuto\bloat.json</code>.</li>
+</ul>
+
+<!-- ================= 9 ================= -->
+<h2 id="tab5">9. Tab 5 — WinRE</h2>
+<p>WinRE (Windows Recovery Environment) — phân vùng cứu hộ mà máy dùng để sửa lỗi boot. Tool kiểm tra &amp; tự sửa nếu thiếu/hỏng:</p>
+<ul>
+  <li><b>Kiểm tra WinRE</b>: hiện trạng thái bật/tắt, vị trí winre.wim.</li>
+  <li><b>Sửa chữa WinRE</b>: nếu winre.wim bị hỏng hoặc thiếu → tự re-register (reagentc /setreimage + /enable).</li>
+  <li>Cài xong Windows mới, postinstall tự kiểm tra lại WinRE một lần nữa.</li>
+</ul>
+
+<!-- ================= 10 ================= -->
+<h2 id="tab6">10. Tab 6 — Nhật ký</h2>
+<p>Toàn bộ log của tool (và log của máy hiện tại + log postinstall nếu đã cài) hiển thị dạng văn bản, tô màu:</p><ul>
+  <li><b>xanh dương</b> = bước (STEP) · <b>xanh lá</b> = OK · <b>vàng</b> = WARN · <b>đỏ</b> = ERR</li>
+  <li>Nút <b>Xoá log</b> / <b>Mở thư mục log</b> ở dưới.</li>
+  <li>Log lưu tại <code>C:\WinAuto\logs\</code> (trước và sau khi cài đều ghi vào đó).</li>
+</ul>
+
+<!-- ================= 11 ================= -->
+<h2 id="flow">11. Chạy cài đặt — màn hình WinPE</h2>
+<p>Sau khi bấm <b>BẮT ĐẦU CÀI ĐẶT</b> (hoặc <b>Chỉ tạo bộ cài</b> rồi tự reboot), máy vào WinPE — màn hình này sẽ chạy tự động ~15–30 phút:</p>
+
+<figure>
+<svg width="680" height="360" viewBox="0 0 680 360" role="img" aria-label="WinPE">
+  <rect x="2" y="2" width="676" height="356" rx="12" fill="#0F172A" stroke="#2A3A5C" stroke-width="2"/>
+  <rect x="2" y="2" width="676" height="30" rx="12" fill="#111B33" stroke="#2A3A5C" stroke-width="2"/><text x="22" y="22" font-size="12" font-weight="700" fill="#E6EDF6">WinAuto · Cài đặt Windows</text>
+  <text x="34" y="70" font-size="26" font-weight="800" fill="#3B82F6">82<tspan font-size="16">%</tspan></text>
+  <text x="34" y="92" font-size="12" fill="#9FB0C6">Tạo boot...</text>
+  <rect x="34" y="104" width="380" height="10" rx="5" fill="#1E293B"/><rect x="34" y="104" width="312" height="10" rx="5" fill="#3B82F6"/>
+
+  <text x="34" y="140" font-size="10.5" fill="#7C93B5">✓ Kiểm tra môi trường WinPE</text>
+  <text x="34" y="160" font-size="10.5" fill="#7C93B5">✓ Định dạng phân vùng đích</text>
+  <text x="34" y="180" font-size="10.5" fill="#7C93B5">✓ Áp dụng image Windows</text>
+  <text x="34" y="200" font-size="10.5" fill="#7C93B5">✓ Sao chép bộ cài &amp; cấu hình</text>
+  <text x="34" y="220" font-size="10.5" fill="#7C93B5">● Tạo boot (bcdboot)</text>
+
+  <rect x="452" y="56" width="196" height="180" rx="10" fill="#111B33" stroke="#2A3A5C"/>
+  <text x="466" y="80" font-size="10.5" fill="#7C93B5" font-weight="700">CẤU HÌNH</text>
+  <text x="466" y="102" font-size="11" fill="#9FB0C6">Phiên bản: 11 Pro</text>
+  <text x="466" y="124" font-size="11" fill="#9FB0C6">Đích: Disk 0 P3</text>
+  <text x="466" y="146" font-size="11" fill="#9FB0C6">Máy: PC-OFFICE</text>
+  <text x="466" y="168" font-size="11" fill="#9FB0C6">User: Admin</text>
+  <text x="466" y="190" font-size="11" fill="#9FB0C6">Boot: UEFI</text>
+  <text x="466" y="216" font-size="10" fill="#7C93B5">Không tắt máy trong quá trình cài</text>
+
+  <rect x="34" y="250" width="612" height="80" rx="8" fill="#111B33" stroke="#2A3A5C"/>
+  <text x="46" y="272" font-size="10" fill="#7C93B5">[23:20:01] Bước 2/7: format NTFS...</text>
+  <text x="46" y="292" font-size="10" fill="#7C93B5">[23:20:45] Apply-Image... 62%</text>
+  <text x="46" y="312" font-size="10" fill="#7C93B5">[23:22:08] BCD OK</text>
+</svg>
+<figcaption>Hình 11.1 — WinPE. 7 bước tự động: kiểm tra → format → apply image → chép payload + IRST → unattend → bcdboot (+ tự sửa) → dọn.</figcaption>
+</figure>
+
+<!-- ================= 12 ================= -->
+<h2 id="after">12. Sau khi cài — màn hình bàn giao</h2>
+<p>Máy reboot vào Windows mới (OOBE tự động) → desktop → <b>một lần duy nhất</b> hiện màn hình:</p>
+
+<figure>
+<svg width="680" height="330" viewBox="0 0 680 330" role="img" aria-label="Handover">
+  <rect x="2" y="2" width="676" height="326" rx="12" fill="url(#bg)" stroke="#2A3A5C" stroke-width="2"/>
+  <defs><radialGradient id="bg" cx="0.5" cy="0.5" r="1"><stop offset="0" stop-color="#1E2A44"/><stop offset="1" stop-color="#0B1220"/></radialGradient></defs>
+  <rect x="170" y="58" width="340" height="220" rx="16" fill="#FFFFFF" stroke="#E1E8F0"/>
+  <rect x="186" y="76" width="54" height="54" rx="12" fill="#E9F7EE"/><text x="213" y="112" text-anchor="middle" font-size="26" fill="#15803D">✓</text>
+  <text x="252" y="98" font-size="16" font-weight="800" fill="#16202C">HỆ THỐNG</text>
+  <text x="252" y="116" font-size="16" font-weight="800" fill="#16202C">ĐÃ SẴN SÀNG</text>
+  <text x="252" y="136" font-size="11" fill="#6B7C8D">Windows đã được cài đặt &amp; cấu hình</text>
+  <text x="186" y="168" font-size="11.5" fill="#23303E">✓ Driver, Wi-Fi, thiết bị đã khôi phục</text>
+  <text x="186" y="190" font-size="11.5" fill="#23303E">✓ Phần mềm đã cài · bloatware đã dọn</text>
+  <text x="186" y="212" font-size="11.5" fill="#23303E">✓ WinRE, font VNI, bộ gõ đã cấu hình</text>
+  <text x="186" y="234" font-size="10.5" fill="#6B7C8D">PC-OFFICE · Windows 10 Pro · Xong lúc 23:24 · 37 mục OK · 0 lỗi</text>
+  <rect x="196" y="240" width="288" height="26" rx="13" fill="#2563EB"/><text x="340" y="257" text-anchor="middle" font-size="11.5" fill="#FFFFFF" font-weight="700">BẮT ĐẦU SỬ DỤNG</text>
+</svg>
+<figcaption>Hình 12.1 — Màn hình bàn giao (hiện 1 lần). Nếu log có lỗi → đổi sang "CÀI ĐẶT CHƯA HOÀN TẤT" + số lỗi.</figcaption>
+</figure>
+
+<ul>
+  <li>Chỉ hiện <b>một lần</b> (sau reboot cuối, khi vào Windows).</li>
+  <li>Nếu có lỗi: tiêu đề đổi thành <b>CÀI ĐẶT CHƯA HOÀN TẤT</b>, liệt kê số lỗi + hướng dẫn liên hệ kỹ thuật.</li>
+  <li>Nếu BCD hỏng → màn hình này KHÔNG hiện (để kỹ thuật viên xử lý an toàn).</li>
+</ul>
+
+<!-- ================= 13 ================= -->
+<h2 id="review">13. Nhật ký cài đặt (trên Desktop)</h2>
+<p>Sau khi cài xong, trên Public Desktop có shortcut <b>"WinAuto - Nhật ký cài đặt"</b> → mở cửa sổ xem báo cáo:</p>
+
+<figure>
+<svg width="680" height="250" viewBox="0 0 680 250" role="img" aria-label="Review log">
+  <rect x="2" y="2" width="676" height="246" rx="12" fill="#FFFFFF" stroke="#C9D5E5" stroke-width="2"/>
+  <rect x="2" y="2" width="676" height="28" rx="12" fill="#EDF3FB" stroke="#C9D5E5" stroke-width="2"/><text x="22" y="21" font-size="12" font-weight="700" fill="#16202C">WinAuto — Nhật ký cài đặt Windows</text>
+  <text x="22" y="52" font-size="12.5" font-weight="700" fill="#2563EB">Cài đặt ngày 17/11/2026 12:35 · Máy: PC-OFFICE · User: Admin · Thời gian: 38 phút</text>
+  <text x="22" y="76" font-size="11.5" font-weight="700" fill="#15803D">[OK] 42 dòng   [WARN] 3 dòng   [ERR] 0 dòng</text>
+  <text x="22" y="98" font-size="10.5" font-family="Consolas" fill="#23303E">23:20:01 [STEP] Kiểm tra phần mềm... <tspan fill="#15803D">[OK] winget: đã có sẵn</tspan></text>
+  <text x="22" y="118" font-size="10.5" font-family="Consolas" fill="#23303E">23:20:14 [STEP] Cài đặt phần mềm (winget)...</text>
+  <text x="22" y="138" font-size="10.5" font-family="Consolas" fill="#23303E"><tspan fill="#15803D">  OK  Google Chrome</tspan></text>
+  <text x="22" y="158" font-size="10.5" font-family="Consolas" fill="#23303E"><tspan fill="#B45309">  WARN Máy chưa có Wi-Fi — bỏ qua khôi phục</tspan></text>
+  <text x="22" y="178" font-size="10.5" font-family="Consolas" fill="#23303E"><tspan fill="#15803D">=== HOAN TAT CAI DAT ===</tspan></text>
+  <rect x="470" y="210" width="88" height="22" rx="5" fill="#2563EB"/><text x="514" y="225" text-anchor="middle" font-size="10.5" fill="#FFF" font-weight="700">Mở log đầy đủ</text>
+  <rect x="566" y="210" width="88" height="22" rx="5" fill="#FFFFFF" stroke="#C9D5E5"/><text x="610" y="225" text-anchor="middle" font-size="10.5" fill="#23303E">Thư mục logs</text>
+</svg>
+<figcaption>Hình 13.1 — "WinAuto - Nhật ký cài đặt". Xem nhanh kết quả, tô màu theo mức độ.</figcaption>
+</figure>
+
+<!-- ================= 14 ================= -->
+<h2 id="onlyprepare">14. Nút "Chỉ tạo bộ cài" (chưa cài)</h2>
+<p>Nút này <b>chỉ chuẩn bị</b> — không tự restart, không format. Dùng khi:</p>
+<ul>
+  <li>Muốn chuẩn bị trước (staging, driver, Wi-Fi, image) rồi restart lúc nào đó do bạn chọn.</li>
+  <li>Chưa muốn cài ngay — nhưng đã sẵn sàng mọi thứ.</li>
+</ul>
+<div class="callout warn"><b>Chú ý</b>: sau khi bấm "Chỉ tạo bộ cài", <b>lần restart bất kỳ</b> (kể cả do bạn tự tắt máy) cũng sẽ vào WinPE để cài. Muốn hủy: <code>bcdedit /delete {guid} /f</code> (GUID trong <code>C:\WinAuto\stage\bcd-info.json</code>).</div>
+<p>Khác biệt với <b>BẮT ĐẦU CÀI ĐẶT</b>: giống nhau ở ~90% bước; chỉ khác bước cuối — không đếm ngược 60s và không tự reboot.</p>
+
+<!-- ================= 15 ================= -->
+<h2 id="apps">15. Quản lý danh sách app</h2>
+<table>
+  <tr><th>Chức năng</th><th>Hành động</th></tr>
+  <tr><td>Thêm app</td><td>Gõ từ khóa vào ô tìm (ví dụ: chrome, 7z) → bấm dòng kết quả để thêm</td></tr>
+  <tr><td>Xóa app</td><td>Bấm <b>Xoá</b> trên dòng app</td></tr>
+  <tr><td>Đổi nguồn</td><td>Dropdown <b>Tự động / winget / Store</b> trên từng dòng</td></tr>
+  <tr><td>Khôi phục mặc định</td><td><b>Khôi phục mặc định</b> → xóa <code>%APPDATA%\WinAuto\apps.json</code> + <code>bloat.json</code></td></tr>
+  <tr><td>Chọn tất cả bloat</td><td><b>Chọn tất cả</b> / <b>Bỏ chọn tất cả</b> trong tab 4</td></tr>
+</table>
+<div class="callout"><b>Vị trí lưu</b>: <code>%APPDATA%\WinAuto\apps.json</code> và <code>%APPDATA%\WinAuto\bloat.json</code>. Bản sao trong payload chỉ là mẫu. Muốn dùng bản riêng: sửa 2 file này — tool ưu tiên bản lưu.</div>
+
+<!-- ================= 16 ================= -->
+<h2 id="remote">16. Cài đặt từ xa (online)</h2>
+<p>Tool có thể chạy qua UltraViewer / TeamViewer / AnyDesk trên máy khách. Các điểm cần lưu ý:</p>
+<ul>
+  <li><b>BCD được tự kiểm tra &amp; tự sửa 2 tầng</b>: một tầng ngay trong WinPE (trước khi reboot) và một tầng sau khi vào Windows mới. Nếu cả 2 lần đều lỗi → tool <b>không tự reboot</b> và log đỏ để bạn xử lý.</li>
+  <li><b>Không cần USB</b>: toàn bộ cứu hộ có thể làm từ xa qua UltraViewer (nếu máy đã cài UltraViewer theo yêu cầu).</li>
+  <li><b>Nguồn cài</b>: nên đặt trên ổ cục bộ (ổ phụ) để mạng không nghẽn — tool chép vào staging offline.</li>
+  <li><b>Mất kết nối giữa chừng</b>: WinPE vẫn tiếp tục format/apply/registry; sau khi vào Windows mới, tool tự dùng mạng có sẵn để cài app/CTT — mất mạng thì bỏ qua sạch phần phụ.</li>
+</ul>
+
+<!-- ================= 17 ================= -->
+<h2 id="troubleshoot">17. Xử lý sự cố</h2>
+<table>
+  <tr><th>Triệu chứng</th><th>Nguyên nhân có thể</th><th>Cách xử lý</th></tr>
+  <tr><td>WinPE dừng ở "Tạo boot" / progress không tăng</td><td>bcdboot bị treo hoặc BCD không ghi được</td><td>Đợi vài phút — tool đã tự sửa BCD. Nếu vẫn treo → cần kỹ thuật. (Nếu BCD lỗi, tool hiện cảnh báo và KHÔNG reboot.)</td></tr>
+  <tr><td>Windows mới vào được nhưng đen màn hình / không thấy ổ</td><td>Thiếu driver IRST/VMD</td><td>Tool đã tự nạp IRST. Nếu vẫn lỗi: boot USB, cài driver IRST tay. Kiểm tra log postinstall.</td></tr>
+  <tr><td>winget không cài được phần mềm</td><td>Máy mới chưa có App Installer</td><td>Tool tự tải (local → GitHub → aka.ms). Nếu không có mạng → app bị bỏ qua sạch. Kiểm tra log.</td></tr>
+  <tr><td>CTT không chạy / tối ưu không áp dụng</td><td>Mất mạng hoặc christitus.com không vào được</td><td>Tool fallback sang "dọn dẹp nội bộ" (DISM cleanup + xóa temp + rỗng Recycle Bin). Chấp nhận — vẫn sạch.</td></tr>
+  <tr><td>Vào Windows mới bị lỗi "0xc000000f"</td><td>BCD Windows mới hỏng path winload</td><td>Tool đã fix ở tầng WinPE. Nếu vẫn xảy ra: từ UltraViewer chạy <code>bcdboot C:\Windows /s S: /f UEFI /l en-US</code> (mount S: trước)</td></tr>
+  <tr><td>"Khởi động lại" đếm ngược chỉ còn vài giây rồi tắt</td><td>postinstall đã đếm 60s trên cửa sổ</td><td>Bình thường — 60 giây là thời gian đếm ngược tự động của tool.</td></tr>
+  <tr><td>Báo "Không phải là ảnh cài Windows hợp lệ"</td><td>ISO bị hỏng hoặc edition không đọc được</td><td>Tải lại ISO. Kiểm tra với <code>Get-WaSourceInfo</code> trong PowerShell.</td></tr>
+</table>
+
+<!-- ================= 18 ================= -->
+<h2 id="faq">18. FAQ</h2>
+<h3>Q: Có cần USB không?</h3>
+<p>A: Không. Tool tự dựng WinPE và tự boot vào đó trong lần khởi động kế tiếp.</p>
+
+<h3>Q: Cài xong driver có cần cài lại không?</h3>
+<p>A: Không — tool tự backup/restore toàn bộ driver + Wi-Fi.</p>
+
+<h3>Q: Mật khẩu lưu ở đâu?</h3>
+<p>A: Chỉ tồn tại trong <code>C:\Windows\Panther\unattend.xml</code> trong lúc cài, và trong config.json của staging (tự xóa sau khi xong). <code>winlogon\DefaultPassword</code> trong registry — xóa sau khi bàn giao nếu muốn.</p>
+
+<h3>Q: Có thể cài nhiều máy cùng lúc không?</h3>
+<p>A: Có — chạy trên từng máy hoặc qua UltraViewer. Mỗi máy cần có Internet để cài phần mềm.</p>
+
+<h3>Q: Tool có hỗ trợ Windows Server không?</h3>
+<p>A: Không test. Chỉ Windows 10/11 (64-bit).</p>
+
+<!-- ================= 19 ================= -->
+<h2 id="appendix">19. Phụ lục — Checklist &amp; vị trí log</h2>
+<h3>Checklist trước khi bấm BẮT ĐẦU CÀI ĐẶT</h3>
+<ul>
+  <li>☑ Backup dữ liệu quan trọng ra ổ khác</li>
+  <li>☑ Chọn đúng ổ đích (tên &amp; dung lượng khớp)</li>
+  <li>☑ ISO/WIM/ESD hợp lệ (đọc được edition)</li>
+  <li>☑ Tick phần mềm cần thiết cho khách</li>
+  <li>☑ Mật khẩu khách (mặc định để trống + auto-logon)</li>
+  <li>☑ Internet (khuyến nghị)</li>
+  <li>☑ Biết chắc máy khách không còn cần Windows cũ (nếu ổ hệ thống)</li>
+</ul>
+
+<h3>Vị trí log</h3>
+<ul>
+  <li><b>Trong quá trình cài</b>: <code>C:\WinAuto\logs\postinstall-*.log</code> (beta: còn log của Windows cũ)</li>
+  <li><b>Sau khi cài</b>: <code>C:\WinAuto\logs\postinstall-*.log</code> (log trong Windows mới)</li>
+  <li><b>WinPE</b>: <code>C:\Windows\Temp\winauto-pe.log</code> (trên Windows mới)</li>
+  <li><b>postinstall-result.json</b>: tóm tắt thời gian + số mục OK/WARN/ERR</li>
+</ul>
+
+<h3>Preview / Xem trước (không cài)</h3>
+<ul>
+  <li>Nút <b>Xem trước WinPE</b>: mở HTA giả lập đầy đủ các bước — không format, không cài.</li>
+  <li><code>preview_complete.cmd</code>: xem trước màn hình bàn giao (dùng chế độ <code>ok</code> / <code>err</code>).</li>
+  <li>Không bấm gì ngoài 2 nút trên nếu không chắc chắn.</li>
+</ul>
+</main>
+</div>
+</body>
+</html>
+
+<div class="callout bad"><b>CHÚ Ý:</b> Ổ đang chạy Windows hiện tại sẽ được chọn mặc định và có dòng cảnh báo đỏ. Chọn sai = mất Windows đang dùng. Luôn kiểm tra tên ổ và dung lượng trước khi bấm tiếp.</div>
+
+<ul>
+  <li><b>Ổ đích</b>: chọn phân vùng NTFS. Nếu chọn ổ hệ thống (đang chạy), tool hiện cảnh báo đỏ — vẫn cài được nhưng mất trắng Windows cũ.</li>
+  <li><b>Chế độ</b>: UEFI (mặc định, khuyên dùng) — tool tự phát hiện.</li>
+  <li><b>Tên máy / User</b>: 1–15 ký tự, không dấu. Mặc định = giữ nguyên máy hiện tại.</li>
+  <li><b>Mật khẩu</b>: để trống = không đặt + auto-logon bật; đặt mật khẩu = vẫn auto-logon với mật khẩu đó.</li>
+  <li><b>IRST/VMD</b>: nếu Intel đời 10+ có VMD, tool tự nạp driver khi cài — không cần làm gì thêm.</li>
+  <li><b>Giữ staging</b>: tick để lần cài sau bỏ qua bước copy install.wim (tiết kiệm ~6 GB copy).</li>
+</ul>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>WinAuto — Luồng hoạt động</title>
+<style>
+  :root{ --ink:#16202C; --sub:#6B7C8D; --line:#D8E0EA; --blue:#2563EB; --green:#15803D; --amber:#B45309; --red:#B91C1C; --bg:#F5F8FC; --card:#FFFFFF; }
+  *{ box-sizing:border-box }
+  body{ margin:0; background:var(--bg); color:var(--ink); font:13px/1.45 "Segoe UI",system-ui,sans-serif }
+  .wrap{ max-width:1180px; margin:0 auto; padding:28px 18px 60px }
+  h1{ font-size:26px; margin:0 0 2px }
+  h1 b{ color:var(--blue) }
+  .sub{ color:var(--sub); margin-bottom:18px }
+  .grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px }
+  @media (max-width:980px){ .grid{ grid-template-columns:1fr } }
+  .lane{ background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 1px 4px rgba(20,40,70,.05) }
+  .lane h2{ margin:0; padding:10px 14px; font-size:13px; letter-spacing:.6px; text-transform:uppercase; color:#fff }
+  .lane.l1 h2{ background:#2563EB } .lane.l2 h2{ background:#7C3AED } .lane.l3 h2{ background:#15803D }
+  .steps{ padding:12px; display:flex; flex-direction:column; gap:8px }
+  .step{ border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:#FBFDFF; position:relative }
+  .step .n{ display:inline-block; min-width:22px; height:22px; line-height:22px; text-align:center; border-radius:6px; background:#E6EDF6; color:var(--blue); font-weight:700; font-size:11px; margin-right:6px }
+  .step b{ color:var(--ink) }
+  .step small{ display:block; color:var(--sub); margin-top:3px; font-size:11px }
+  .arrow{ text-align:center; color:#9FB0C6; font-size:13px; line-height:1; margin:2px 0 }
+  .decision{ border:1.5px dashed var(--amber); background:#FFFBEB; border-radius:10px; padding:6px 10px; font-size:11.5px }
+  .decision b{ color:var(--amber) }
+  .good{ color:var(--green); font-weight:700 } .warn{ color:var(--amber); font-weight:700 } .bad{ color:var(--red); font-weight:700 }
+  code{ background:#EDF1F7; border-radius:4px; padding:0 4px; font:11px Consolas,monospace }
+  .notes{ margin-top:16px; background:#FFF; border:1px solid var(--line); border-radius:14px; padding:14px 16px }
+  .notes h3{ margin:0 0 6px; font-size:14px }
+  .notes li{ margin:3px 0 }
+  .foot{ color:var(--sub); font-size:11px; margin-top:14px }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Win<b>Auto</b> — Luồng hoạt động</h1>
+  <div class="sub">Công cụ cài lại Windows ngay trên Windows đang chạy — chia làm 3 giai đoạn (WinAuto v1.0.13).</div>
+
+  <div class="grid">
+
+    <!-- ============ LANE 1 ============ -->
+    <div class="lane l1">
+      <h2>1 · Trên Windows hiện tại</h2>
+      <div class="steps">
+        <div class="step"><span class="n">0</span><b>Double-click <code>WinAuto.cmd</code></b><small>Launcher → PowerShell ẩn → <code>WinAuto.ps1</code> (1 file duy nhất, payload + thư viện nhúng base64, không cần src\)</small></div>
+        <div class="step"><span class="n">1</span><b>Kiểm tra quyền + môi trường</b><small>Admin? (tự xin UAC) · STA cho WPF · nạp thư viện nhúng</small></div>
+        <div class="step"><span class="n">2</span><b>Chọn nguồn + cấu hình</b><small>ISO/WIM/ESD — đọc phiên bản không mount · ổ đích · tên máy · user · mật khẩu · ngôn ngữ/múi giờ/<b>bộ gõ (en-US mặc định) / ngày giờ (dd/MM/yyyy · 12h mặc định)</b> · tick app/bloat · nguồn từng app (auto/winget/msstore) · lưu <code>%APPDATA%\WinAuto\</code></small></div>
+        <div class="step"><span class="n">2b</span><b>Tab 3 — danh sách phần mềm</b><small>sắp xếp tick-lên-trên · ô <b>Tìm trên winget + Store</b> (bấm dòng kết quả để thêm) · <b>Sửa</b> từng dòng · <b>Lưu danh sách</b> · <b>Kiểm tra id</b> (quét cả 2 kho, báo lỗi đổi id) · <b>Đặt làm mặc định</b> (lưu vào <code>default-apps.json</code> cạnh tool + %APPDATA%)</small></div>
+        <div class="step"><span class="n">2c</span><b>Tab 4 — Bloatware</b><small>tick gỡ app provisioned + <b>Widgets (Win11 · WebExperiences)</b> mặc định tick</small></div>
+        <div class="step"><span class="n">3</span><b>Kiểm tra hệ thống (tùy chọn)</b><small>Quyền · UEFI/BIOS · BitLocker · WinRE · IRST/VMD · mạng · winget · kết luận [ĐẠT/CHÚ Ý/LỖI]</small></div>
+        <div class="step"><span class="n">4</span><b>BẮT ĐẦU CÀI ĐẶT → Start-WaDeploy</b><small>chạy nền, log ra tab 6:</small></div>
+        <div class="step"><span class="n">4.1</span><b>Đọc nguồn cài</b><small>không mount ổ đĩa</small></div>
+        <div class="step"><span class="n">4.2</span><b>Vùng đệm WINAUTO_STAGE</b><small>ổ NTFS phụ / thu nhỏ phân vùng cuối — trừ khi tái dùng staging cũ</small></div>
+        <div class="decision"><b>IRST (VMD)?</b> Intel đời 10+ có VMD → xuất driver Intel RST/VMD từ máy đang chạy, nạp vào WinPE + Windows mới</div>
+        <div class="step"><span class="n">4.3</span><b>Tắt BitLocker</b><small>lưu recovery key → manage-bde -off (chờ giải mã, tối đa 180 phút)</small></div>
+        <div class="step"><span class="n">4.4</span><b>Backup driver + Wi-Fi + IRST</b><small>Export-WindowsDriver → drivers\ · netsh wlan export → wifi\</small></div>
+        <div class="step"><span class="n">4.5</span><b>Copy image vào staging</b><small>bỏ qua nếu giống lần trước (keep-info.json)</small></div>
+        <div class="step"><span class="n">4.6</span><b>Sinh payload</b><small>postinstall.ps1 · firstlogon.cmd · SetupComplete.cmd · review.ps1 · apps.json · unattend.xml · fonts.zip (126 font VNI) · <b>Kho icon/shortcut tạo lúc cài</b></small></div>
+        <div class="step"><span class="n">4.7</span><b>Tạo WinPE</b><small>từ WinRE máy / trích image → mount → chèn GUI HTA (peui.hta) + nạp IRST → commit</small></div>
+        <div class="step"><span class="n">4.8</span><b>Boot entry 1 lần</b><small><code>bcdedit /bootsequence {guid}</code> · UEFI: winload.efi · BIOS: winload.exe</small></div>
+        <div class="decision"><b>Xem trước WinPE</b> — nút <b>Xem trước WinPE</b> trong tool: mô phỏng toàn bộ giao diện WinPE ngay trên Windows (không format, không cài gì)</div>
+        <div class="step"><span class="n">4.9</span><b>Chờ 60s → reboot → WinPE</b><small>countdown trên thanh trạng thái + tiêu đề · đóng cửa sổ sẽ hỏi "huỷ restart?"</small></div>
+      </div>
+    </div>
+
+    <!-- ============ LANE 2 ============ -->
+    <div class="lane l2">
+      <h2>2 · WinPE (tự động ~15 phút)</h2>
+      <div class="steps">
+        <div class="step"><span class="n">0</span><b>Màn "Sẵn sàng cài Windows"</b><small>đếm ngược 20s — bấm <b>Hủy</b> để về Windows cũ (an toàn nếu chưa qua format)</small></div>
+        <div class="step"><span class="n">1</span><b>Bước 1/7 — Kiểm tra môi trường WinPE</b><small>RAM đủ, ổ NVMe thấy sau IRST, đích NTFS</small></div>
+        <div class="step"><span class="n">2</span><b>Bước 2/7 — Format ổ <span class="bad">MẤT DỮ LIỆU</span></b><small>diskpart: clean → convert gpt → format NTFS — không có rollback</small></div>
+        <div class="step"><span class="n">3</span><b>Bước 3/7 — Apply image</b><small><code>dism /Apply-Image</code> từ <code>stage\install.wim</code></small></div>
+        <div class="step"><span class="n">4</span><b>Bước 4/7 — Copy payload → <code>C:\WinAuto</code></b><small>+ nạp offline driver IRST (dism /Add-Driver) — boot lần đầu không mất ổ</small></div>
+        <div class="step"><span class="n">5</span><b>Bước 5/7 — unattend.xml + SetupComplete.cmd</b><small>Panther → OOBE tự động theo cấu hình (Mỹ · +7 · en-US · dd/MM/yyyy 12h)</small></div>
+        <div class="step"><span class="n">6</span><b>Bước 6/7 — bcdboot + tự sửa BCD (tầng 1)</b><small>verify winload.efi + bootmgfw.efi → lỗi thì tự chạy bcdboot lại · vẫn lỗi → <b>KHÔNG reboot</b>, hiện "BCD KHÔNG HỢP LỆ"</small></div>
+        <div class="step"><span class="n">7</span><b>Bước 7/7 — Dọn dẹp</b><small>xóa boot entry WinAuto, chép <code>winauto-pe.log</code> sang Windows mới</small></div>
+        <div class="step"><span class="n">✓</span><b>"Cài đặt hoàn tất"</b><small>đếm ngược 15s → wpeutil reboot — chỉ khi BCD hợp lệ</small></div>
+        <div class="decision"><b>Lỗi giữa chừng?</b> Màn đỏ — "Khởi động lại" / "Thử lại từ đầu". Đã format thì Windows mới dở dang — chạy lại tool hoặc cứu từ WinPE/USB</div>
+      </div>
+    </div>
+
+    <!-- ============ LANE 3 ============ -->
+    <div class="lane l3">
+      <h2>3 · Windows mới (hậu cài đặt)</h2>
+      <div class="steps">
+        <div class="step"><span class="n">0</span><b>Boot lần 1 → OOBE tự động</b><small>bỏ qua Q&amp;A, tạo user, auto-logon</small></div>
+        <div class="step"><span class="n">1</span><b>SetupComplete.cmd (SYSTEM, trước OOBE)</b><small>BypassNRO, tắt telemetry cơ bản, dọn SoftwareDistribution</small></div>
+        <div class="step"><span class="n">2</span><b>FirstLogon → postinstall.ps1</b><small>từng bước try/catch riêng, log <code>C:\WinAuto\logs\postinstall-*.log</code>:</small></div>
+        <div class="step"><span class="n">2.1</span><b>Chờ mạng</b><small>không mạng → winget/CTT bỏ qua sạch, bước khác vẫn chạy</small></div>
+        <div class="step"><span class="n">2.2</span><b>Tắt BitLocker + Tweaks + WinRE</b><small>+ DNS (DHCP only) · Windows Update policy (NoAutoReboot + PausedUpdates 35 ngày) · Consumer Features: tips/ads/Copilot/Widgets (Dsh, Windows Feeds, CloudContent, Copilot, TaskbarDa)</small></div>
+        <div class="step"><span class="n">2.3</span><b>Kiểm tra + tự sửa BCD (tầng 2)</b><small>mount ESP → check winload path + bootmgfw.efi → bcdboot + verify · lỗi → log đỏ + KHÔNG tự reboot</small></div>
+        <div class="step"><span class="n">2.4</span><b>Khôi phục driver + Wi-Fi</b><small>pnputil /add-driver (incl. IRST) → scan-devices → netsh wlan add profile → connect SSID cũ</small></div>
+        <div class="step"><span class="n">2.5</span><b>Gỡ bloatware</b><small>provisioned + installed — mặc định tick: Cortana, News/Bing, Xbox, Teams, <b>Widgets (WebExperiences)</b>, Edge, OneDrive…</small></div>
+        <div class="step"><span class="n">2.6b</span><b>Tối ưu RAM</b><small>tùy chọn tab 2 — <code>4 GB nặng</code> / <code>8 GB nhẹ</code> / <code>Không tối ưu</code> · tắt SysMain, WSearch Delayed Start, scheduled tasks telemetry, visual effects best performance</small></div>
+        <div class="step"><span class="n">2.6</span><b>Khu vực + bộ gõ + ngày giờ</b><small>Culture en-US · TZ Việt Nam (UTC+7) · InputMethod en-US (hoặc Telex/VNI theo chọn) · dd/MM/yyyy · 12h AM/PM — ghi <code>HKCU\Control Panel\International</code></small></div>
+        <div class="step"><span class="n">2.7</span><b>.NET 3.5 + SMB 1.0</b><small>dism /Enable-Feature NetFx3 + SMB1Protocol từ SXS nhúng ~70MB</small></div>
+        <div class="step"><span class="n">2.8</span><b>Cài phần mềm (winget)</b><small>nếu chưa có winget → tự tải App Installer (local bundle → GitHub + VCLibs + WindowsAppRuntime 1.8 → aka.ms/getwinget)</small></div>
+        <div class="step"><span class="n">2.9</span><b>Chặn WPS ra mạng</b><small>quét thư mục <code>Kingsoft</code> (cả 3 vị trí) → firewall-rule BLOCK outbound cho <b>mọi exe WPS</b> — không auto-update, không gọi về mạng (tính năng v1.0.4+)</small></div>
+        <div class="step"><span class="n">2.10</span><b>CTT hoặc dọn dẹp nội bộ</b><small>christitus.com/win — lỗi thì DISM /Cleanup-Image + xóa temp/prefetch + recycle bin</small></div>
+        <div class="step"><span class="n">2.11</span><b>126 font VNI</b><small>vào <code>C:\Windows\Fonts</code> + đăng ký Registry</small></div>
+        <div class="step"><span class="n">2.12</span><b>Shortcut UniKey / EVKey</b><small>trên Public Desktop — mỗi user thấy 1 lần, không trùng</small></div>
+        <div class="step"><span class="n">2.13</span><b>Icon hệ thống ra Desktop</b><small>This PC / Control Panel / Network = <b>icon hệ thống thật</b> (registry HideDesktopIcons) · Devices and Printers = 1 shortcut Public Desktop</small></div>
+        <div class="step"><span class="n">2.14</span><b>Báo cáo bàn giao</b><small>HTML "HỆ THỐNG ĐÃ SẴN SÀNG" / "CÀI ĐẶT CHƯA HOÀN TẤT" + shortcut "WinAuto - Nhật ký cài đặt" (Public Desktop) · <code>C:\WinAuto\logs\</code></small></div>
+        <div class="step"><span class="n">2.15</span><b>UltraViewer + auto-logon + reboot</b><small>schtasks onlogon + mở ngay · đếm ngược 60s trên cửa sổ postinstall → reboot → màn "HỆ THỐNG ĐÃ SẴN SÀNG" 1 lần (HKLM RunOnce)</small></div>
+        <div class="step"><span class="n">3</span><b>Done — Windows hoàn chỉnh</b></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="notes">
+    <h3>Những điểm cần nhớ</h3>
+    <ul>
+      <li><b>Log:</b> <code>C:\WinAuto\logs\postinstall-*.log</code> (sau cài) · <code>C:\Windows\Temp\winauto-pe.log</code> (WinPE) · <code>C:\WinAuto\logs\postinstall-result.json</code> · tab 6 trong tool</li>
+      <li><b>BCD tự sửa 2 tầng:</b> tầng WinPE (mount ESP + bcdboot + verify) và tầng postinstall (mount ESP lại + bcdboot + verify) — không tự reboot nếu BCD vẫn hỏng.</li>
+      <li><b>winget bootstrap tự lo dependency:</b> VCLibs 14.0.33519, WindowsAppRuntime 1.8 (từ NuGet) và App Installer — tải từ GitHub/aka.ms/NuGet đúng thứ tự. Không có mạng → phần mềm bị bỏ qua sạch, phần khác vẫn chạy.</li>
+      <li><b>WPS (Kingsoft):</b> nếu cài qua tool thì postinstall tự chặn outbound toàn bộ exe WPS — không cần làm gì thêm.</li>
+      <li><b>Widgets:</b> gỡ package <code>MicrosoftWindows.Client.WebExperiences</code> (tab 4) + policy <code>Dsh\AllowNewsAndInterests = 0</code> + <code>Windows Feeds\EnableFeeds = 0</code> + <code>TaskbarDa = 0</code>.</li>
+      <li><b>App danh sách</b> lưu tại <code>%APPDATA%\WinAuto\apps.json</code>; nút <b>Đặt làm mặc định</b> ghi cả <code>%APPDATA%</code> và <code>default-apps.json</code> cạnh tool (copy tool sang máy khác vẫn giữ). Thứ tự nạp: %APPDATA% → default-apps.json → payload nhúng.</li>
+      <li><b>Xem trước:</b> nút <code>Xem trước WinPE</code> (WinPE thật mô phỏng, không cài) và <code>preview_complete.cmd</code> (màn bàn giao) — cả 2 an toàn tuyệt đối.</li>
+      <li><b>Màn hình bàn giao:</b> hiện 1 lần sau reboot (HKLM RunOnce), đọc số liệu thật từ <code>postinstall-result.json</code>; lỗi thì đổi sang "CÀI ĐẶT CHƯA HOÀN TẤT".</li>
+      <li><b>Mất mạng:</b> winget/CTT bỏ qua sạch, bước còn lại vẫn chạy; máy mới không mạng → phần mềm cài sau hoặc đặt bundle local vào <code>C:\WinAuto\winget\</code>.</li>
+      <li><b>Hủy:</b> sau BẮT ĐẦU CÀI ĐẶT đang đếm 20s → <code>shutdown /a</code> · đang ở màn hình WinPE xác nhận → bấm <b>Hủy</b> → máy về Windows cũ · mất dữ liệu nếu đã qua bước format.</li>
+    </ul>
+    <div class="foot">WinAuto v1.0.18 — workflow.html · cập nhật theo mã nguồn hiện tại · không cần mạng để xem</div>
+  </div>
+</div>
+</body>
+</html>
